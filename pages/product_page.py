@@ -29,9 +29,9 @@ class ProductPage:
     # Add first product to cart
     def add_first_product_to_cart(self):
 
-        self.product_items.first.locator(
+        self.product_items.first.locator()
             "button"
-        ).click()
+        click()
 
     # Get cart item count
     def get_cart_count(self):
