@@ -1,15 +1,14 @@
-
-import requests
+from utils.api_client import APIClient
 
 
 BASE_URL = "https://jsonplaceholder.typicode.com"
 
+api = APIClient(BASE_URL)
+
 
 def test_get_all_posts():
 
-    response = requests.get(
-        f"{BASE_URL}/posts"
-    )
+    response = api.get("/posts")
 
     assert response.status_code == 200
 
@@ -20,9 +19,7 @@ def test_get_all_posts():
 
 def test_get_single_post():
 
-    response = requests.get(
-        f"{BASE_URL}/posts/1"
-    )
+    response = api.get("/posts/1")
 
     assert response.status_code == 200
 
@@ -43,10 +40,7 @@ def test_create_post():
         "userId": 1
     }
 
-    response = requests.post(
-        f"{BASE_URL}/posts",
-        json=payload
-    )
+    response = api.post("/posts", payload)
 
     assert response.status_code == 201
 
@@ -65,10 +59,7 @@ def test_update_post():
         "userId": 1
     }
 
-    response = requests.put(
-        f"{BASE_URL}/posts/1",
-        json=payload
-    )
+    response = api.put("/posts/1", payload)
 
     assert response.status_code == 200
 
@@ -79,8 +70,6 @@ def test_update_post():
 
 def test_delete_post():
 
-    response = requests.delete(
-        f"{BASE_URL}/posts/1"
-    )
+    response = api.delete("/posts/1")
 
     assert response.status_code == 200

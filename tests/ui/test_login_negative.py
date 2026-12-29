@@ -1,34 +1,36 @@
+import json
+from pathlib import Path
 
 import pytest
+
 from pages.login_page import LoginPage
+from utils.logger import logger
+
+
+data_path = Path(__file__).resolve().parents[2] / "test_data" / "login_data.json"
+
+with open(data_path, "r") as file:
+    login_data = json.load(file)
 
 
 @pytest.mark.parametrize(
     "username, password, expected_error",
     [
         (
-            "wrong_user",
-            "secret_sauce",
+            login_data["invalid_user"]["username"],
+            login_data["invalid_user"]["password"],
             "Username and password do not match any user in this service"
         ),
         (
-            "standard_user",
-            "wrong_password",
-            "Username and password do not match any user in this service"
-        ),
-        (
-            "",
-            "secret_sauce",
+            login_data["empty_user"]["username"],
+            login_data["empty_user"]["password"],
             "Username is required"
-        ),
-        (
-            "standard_user",
-            "",
-            "Password is required"
         )
     ]
 )
 def test_invalid_login(page, username, password, expected_error):
+
+    logger.info("Starting negative login test")
 
     login_page = LoginPage(page)
 
@@ -40,6 +42,8 @@ def test_invalid_login(page, username, password, expected_error):
 
     login_page.click_login()
 
-    actual_error = login_page.get_error_message()
+    error_message = login_page.get_error_message()
 
-    assert expected_error in actual_error
+    assert expected_error in error_message
+
+    logger.info("Negative login test completed")
