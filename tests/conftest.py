@@ -20,7 +20,7 @@ def page(request):
     with sync_playwright() as p:
 
         browser = p.chromium.launch(
-            headless=False,
+            headless=os.getenv("CI") == "true",
             slow_mo=1000
         )
 
