@@ -11,6 +11,8 @@ class DatabaseHelper:
             / "database"
             / "sdet_test.db"
         )
+    # Create database directory if it does not exist
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
 
     def connect(self):
 
